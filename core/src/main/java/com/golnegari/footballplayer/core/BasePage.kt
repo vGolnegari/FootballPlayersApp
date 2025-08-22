@@ -48,18 +48,18 @@ fun <M : UiModel> BasePage(
             .nestedScroll(nestedScrollConnection),
         containerColor = backgroundColor,
         topBar = {
-            TopAppBar(title = {
-                title?.let { txt ->
+            title?.let { txt ->
+                TopAppBar(title = {
                     Text(text = txt)
-                }
-            })
+                })
+            }
         }
     ) { paddingValues ->
         Box(modifier = Modifier
             .fillMaxSize()
             .padding(paddingValues)) {
             content(
-                uiModel.value
+                uiModel.collectAsState().value
             )
         }
     }

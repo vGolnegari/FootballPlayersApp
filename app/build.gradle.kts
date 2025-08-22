@@ -53,6 +53,13 @@ android {
 }
 
 dependencies {
+    implementation(project((":features:player_list")))
+    implementation(project(":core"))
+    implementation(project(":data"))
+    implementation(project(":domain"))
+    implementation(project(":domain:baseModel"))
+
+
 
     // Core
     implementation(libs.androidx.core)

@@ -1,5 +1,6 @@
 package com.golnegari.footballplayer.data.util
 
+import android.util.Log
 import com.golnegari.footballplayer.domain.basemodel.base.DataResult
 import com.golnegari.footballplayer.data.util.errorHandler.ErrorHandler
 import kotlinx.coroutines.Dispatchers
@@ -43,6 +44,7 @@ class RequestWrapper @Inject constructor(private val errorHandler: ErrorHandler)
 //                    }
 //                }
             } catch (ex: Throwable) {
+                Log.d("MockFitInterceptor","wrapper ==> $ex")
                 emit(errorHandler.handleError(throwable = ex))
             }
         }
