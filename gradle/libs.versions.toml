@@ -65,6 +65,7 @@ compose-material3 = { group = "androidx.compose.material3", name = "material3", 
 compose-runtime = { group = "androidx.compose.runtime", name = "runtime" }
 activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activity-compose" }
 compose-constraintlayout = {group = "androidx.constraintlayout" , name = "constraintlayout-compose" , version.ref = "compose-constraintlayout"}
+composeNavigation = { group = "androidx.navigation", name = "navigation-compose"}
 
 # --- Lifecycle ---
 lifecycle-runtime = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }

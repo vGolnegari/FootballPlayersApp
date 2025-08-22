@@ -3,6 +3,10 @@ pluginManagement {
         google()
         mavenCentral()
         gradlePluginPortal()
+        maven {
+            url = uri("https://jitpack.io")
+        }
+
     }
 }
 dependencyResolutionManagement {
@@ -10,6 +14,10 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven {
+            url = uri("https://jitpack.io")
+        }
+
     }
 }
 
@@ -17,5 +25,6 @@ rootProject.name = "FootballPlayer"
 include(":app")
 include(":domain")
 include(":data")
-include(":player_list")
 include(":features:player_list")
+include(":core")
+include(":domain:baseModel")

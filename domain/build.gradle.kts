@@ -36,6 +36,7 @@ android {
 }
 
 dependencies {
+    api(project(":domain:baseModel"))
     implementation(libs.dagger)
     implementation(libs.kotlinx.coroutines.core)
     implementation("com.google.dagger:hilt-android:2.50")
