@@ -6,6 +6,6 @@ import com.google.gson.annotations.SerializedName
 @Keep
 data class BaseListResponseDto<out T>(
     @SerializedName("results") val result: List<T>,
-    @SerializedName("total_pages") val totalPages: Int? = 1,
+    @SerializedName("totalPage") val totalPages: Int? = 1,
     @SerializedName("page") val page: Int? = 1,
 )

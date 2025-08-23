@@ -39,6 +39,7 @@ dependencies {
     api(project(":domain:baseModel"))
     implementation(libs.dagger)
     implementation(libs.kotlinx.coroutines.core)
-    implementation("com.google.dagger:hilt-android:2.50")
-    kapt("com.google.dagger:hilt-android-compiler:2.50")
+    implementation(libs.hilt.android)
+    kapt(libs.hilt.compiler)
+    implementation(libs.paging.runtime)
 }

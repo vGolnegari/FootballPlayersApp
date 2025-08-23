@@ -9,5 +9,5 @@ import retrofit2.http.Query
 
 interface FootballPlayerApi {
     @GET("players")
-    suspend fun fetchPlayers(@Query("page") page: Int = 4): Response<BaseListResponseDto<LeagueWithPlayersDto>>
+    suspend fun fetchPlayers(@Query("page") page: Int): Response<BaseListResponseDto<LeagueWithPlayersDto>>
 }

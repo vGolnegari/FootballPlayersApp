@@ -44,7 +44,6 @@ dependencies {
     implementation(project(":domain:baseModel"))
     val composeBom = libs.compose.bom
     implementation(composeBom)
-    androidTestImplementation(composeBom)
 
     implementation(libs.compose.material3)
     implementation(libs.compose.ui)
@@ -62,9 +61,4 @@ dependencies {
     implementation(libs.hilt.android)
     kapt(libs.hilt.compiler)
     implementation(libs.hilt.navigation.compose)
-
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.test.android.junit.ext)
-    androidTestImplementation(libs.espresso.core)
-    androidTestImplementation(libs.compose.test.junit4)
 }

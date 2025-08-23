@@ -10,7 +10,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.golnegari.footballplayer.domain.model.Player
 
@@ -26,14 +25,13 @@ fun PlayerItemComponent(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Text(text = player.totalGoals.toString(), color = Color.Black)
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            Text(text = player.name, maxLines = 1)
-            Text(text = player.team.name, maxLines = 1)
+            Text(text = "${player.name} - Goals(${player.totalGoals})", maxLines = 1)
+            Text(text = "${player.team.name} - Rank(${player.team.rank})", maxLines = 1)
         }
         Button(onClick = { onButtonClicked(player) }) {
             Text(text = buttonTitle)

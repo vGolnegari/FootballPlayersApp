@@ -38,6 +38,13 @@ class NetworkModule {
                 MockPathRule(
                     method = "GET",
                     route = "players",
+                    responseFile = "allPlayers.json",
+                    includeQueries = arrayOf("page=0"),
+                    excludeQueries = arrayOf()
+                ),
+                MockPathRule(
+                    method = "GET",
+                    route = "players",
                     responseFile = "players_page1.json",
                     includeQueries = arrayOf("page=1"),
                     excludeQueries = arrayOf()

@@ -37,12 +37,6 @@ android {
 
 dependencies {
     implementation(project(":domain"))
-    testImplementation(libs.junit)
-    testImplementation(libs.mockito.core)
-    testImplementation(libs.mockito.inline)
-    testImplementation(libs.kotlinx.coroutines.test)
-    testImplementation(libs.mock.retrofit.webserver)
-
     implementation(libs.bundles.newtworking)
     implementation(libs.bundles.dataBase)
     debugImplementation(libs.okhttp.logging)
@@ -51,4 +45,11 @@ dependencies {
     kapt(libs.mockfitCompiler)
     kapt(libs.roomCompiler)
     implementation(libs.hilt.android)
+    implementation(libs.paging.runtime)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.mockito.core)
+    testImplementation(libs.mockito.inline)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.mock.retrofit.webserver)
 }
