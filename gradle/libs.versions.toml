@@ -32,6 +32,7 @@ test-runner = "1.5.2"
 org-jetbrains-kotlin-jvm = "1.9.22"
 compose-constraintlayout = "1.1.1"
 mockfit = "2.0.0"
+room = "2.6.1"
 
 [libraries]
 ktor-core = {group = "io.ktor" , name  ="ktor-client-core" , version.ref = "ktor_version"}
@@ -99,6 +100,11 @@ test-android-junit-ext =  { group = "androidx.test.ext", name = "junit", version
 android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
 kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
 
+# Room
+roomRuntime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+roomktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
+roomCompiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+
 
 [plugins]
 com-android-application = { id = "com.android.application", version.ref = "agp" }
@@ -136,5 +142,10 @@ coroutines = [
 debugFeatureDependencies = [
     "compose-ui-tooling",
     "compose-test-manifest"
+]
+
+dataBase = [
+    "roomktx",
+    "roomRuntime",
 ]
 

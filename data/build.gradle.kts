@@ -44,9 +44,11 @@ dependencies {
     testImplementation(libs.mock.retrofit.webserver)
 
     implementation(libs.bundles.newtworking)
+    implementation(libs.bundles.dataBase)
     debugImplementation(libs.okhttp.logging)
     implementation(libs.bundles.coroutines)
     kapt(libs.hilt.compiler)
     kapt(libs.mockfitCompiler)
+    kapt(libs.roomCompiler)
     implementation(libs.hilt.android)
 }

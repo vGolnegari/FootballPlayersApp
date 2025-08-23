@@ -4,12 +4,12 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.*
+import com.golnegari.footballplayer.features.followed_players.FollowedPlayersScreen
 import com.golnegari.footballplayer.features.player_list.PlayerListScreen
 import com.golnegari.footballplayer.ui.theme.FootbalPlayerTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -20,30 +20,56 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             FootbalPlayerTheme {
-                // A surface container using the 'background' color from the theme
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
-                ) {
-                    PlayerListScreen()
-                }
+                MainScreen()
             }
         }
     }
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
+fun MainScreen() {
+    val navController = rememberNavController()
+    val items = listOf(
+        BottomNavItem.PlayerList,
+        BottomNavItem.FollowedPlayers
     )
+    Scaffold(
+        bottomBar = {
+            NavigationBar {
+                val  currentDestination = navController.currentBackStackEntryAsState().value?.destination?.route
+                items.forEach { item ->
+                    NavigationBarItem(
+                        selected = currentDestination == item.route,
+                        onClick = {
+                            // Avoid multiple copies of the same destination
+                            if (currentDestination != item.route) {
+                                navController.navigate(item.route) {
+                                    popUpTo(navController.graph.startDestinationId) { saveState = true }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            }
+                        },
+                        icon = {}, // Add icons here if desired
+                        label = { Text(item.label) }
+                    )
+                }
+            }
+        }
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = BottomNavItem.PlayerList.route,
+            modifier = Modifier.padding(innerPadding)
+        ) {
+            composable(BottomNavItem.PlayerList.route) { PlayerListScreen() }
+            composable(BottomNavItem.FollowedPlayers.route) { FollowedPlayersScreen()}
+        }
+    }
 }
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    FootbalPlayerTheme {
-        Greeting("Android")
-    }
+// Define your navigation items
+sealed class BottomNavItem(val route: String, val label: String) {
+    object PlayerList : BottomNavItem("playerList", "Player List")
+    object FollowedPlayers : BottomNavItem("followedPlayers", "Followed Players")
 }

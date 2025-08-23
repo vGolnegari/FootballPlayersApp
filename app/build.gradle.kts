@@ -54,6 +54,7 @@ android {
 
 dependencies {
     implementation(project((":features:player_list")))
+    implementation(project(":features:followed_players"))
     implementation(project(":core"))
     implementation(project(":data"))
     implementation(project(":domain"))

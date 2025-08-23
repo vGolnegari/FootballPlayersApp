@@ -12,6 +12,7 @@ data class Team(
 )
 
 data class Player(
+    val id : Long = -1,
     val name: String,
     val totalGoals: Int,
     val team: Team

@@ -39,6 +39,9 @@ open class BaseViewModel<M : UiModel> constructor(private val initUiModel: M) : 
             dataResult.collect { result ->
                 when (result) {
                     is DataResult.Success -> {
+                        onLoadingChanged?.invoke(false)?.let { uiModel ->
+                            submitUiState(state = uiModel)
+                        }
                         onSuccess?.invoke(result.data)
                     }
 
