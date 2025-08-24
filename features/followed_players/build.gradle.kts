@@ -59,8 +59,6 @@ dependencies {
     implementation(libs.hilt.android)
     kapt(libs.hilt.compiler)
     implementation(libs.hilt.navigation.compose)
-    implementation(libs.coil)
-    implementation(libs.compose.constraintlayout)
 
     // --- Test dependencies ---
     testImplementation(libs.junit)
@@ -69,7 +67,6 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
 
     // --- Android Test dependencies ---
-    androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.compose.test.junit4)
     androidTestImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.test.android.junit.ext)

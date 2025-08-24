@@ -60,8 +60,6 @@ dependencies {
     implementation(project(":domain"))
     implementation(project(":domain:baseModel"))
 
-
-
     // Core
     implementation(libs.androidx.core)
 
@@ -74,8 +72,6 @@ dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.material3)
-    implementation(libs.compose.ui.preview)
-    debugImplementation(libs.compose.ui.tooling)
 
     // Activity + Lifecycle
     implementation(libs.activity.compose)

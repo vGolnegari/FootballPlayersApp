@@ -69,7 +69,8 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
 
     // --- Android Test dependencies ---
-    androidTestImplementation(libs.espresso.core)
+    androidTestImplementation(libs.mockito.android)
+    androidTestImplementation(libs.mockito.kotlin)
     androidTestImplementation(libs.compose.test.junit4)
     androidTestImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.test.android.junit.ext)

@@ -3,7 +3,6 @@ plugins {
     id("com.android.library") // or "com.android.library" in other modules
     kotlin("android")
     kotlin("kapt")
-    id("dagger.hilt.android.plugin")
 }
 
 android {
@@ -52,12 +51,4 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.compose.ui.preview)
     debugImplementation(libs.compose.ui.tooling)
-    implementation(libs.kotlinx.coroutines.core)
-    implementation(libs.kotlinx.coroutines.android)
-    implementation(libs.lifecycle.runtime)
-    implementation(libs.hilt.android)
-    kapt(libs.hilt.compiler)
-    implementation(libs.hilt.navigation.compose)
-    implementation(libs.coil)
-    implementation(libs.compose.constraintlayout)
 }

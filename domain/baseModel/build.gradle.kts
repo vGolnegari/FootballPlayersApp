@@ -40,5 +40,4 @@ dependencies {
     implementation(libs.material)
     testImplementation(libs.junit)
     androidTestImplementation(libs.test.android.junit.ext)
-    androidTestImplementation(libs.espresso.core)
 }
