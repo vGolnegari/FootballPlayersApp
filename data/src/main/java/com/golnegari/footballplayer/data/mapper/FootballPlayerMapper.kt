@@ -38,8 +38,8 @@ fun LeagueWithPlayersDto.mapToDomain(): LeagueWithPlayers =
         players = this.players?.map { it.mapToDomain() } ?: emptyList()
     )
 
-fun BaseListResponseDto<LeagueWithPlayersDto>.mapToDomain(): com.golnegari.footballplayer.domain.basemodel.base.BaseListResponseDomain<LeagueWithPlayers> =
-    com.golnegari.footballplayer.domain.basemodel.base.BaseListResponseDomain(
+fun BaseListResponseDto<LeagueWithPlayersDto>.mapToDomain(): BaseListResponseDomain<LeagueWithPlayers> =
+    BaseListResponseDomain(
         result = result.map { it.mapToDomain() },
         page = page ?: 0, totalPages = totalPages ?: 0, totalResults = totalPages ?: 0
     )
