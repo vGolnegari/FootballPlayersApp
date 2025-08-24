@@ -1,4 +1,4 @@
-package com.golnegari.footballplayer.data
+package com.golnegari.footballplayer.data.remote
 
 import androidx.paging.PagingSource
 import com.golnegari.footballplayer.data.mapper.mapToDomain

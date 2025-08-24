@@ -1,4 +1,4 @@
-package com.golnegari.footballplayer.data
+package com.golnegari.footballplayer.data.remote
 
 import com.golnegari.footballplayer.data.mapper.mapToDomain
 import com.golnegari.footballplayer.data.remote.dto.LeagueDto

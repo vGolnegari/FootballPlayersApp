@@ -54,4 +54,11 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.mock.retrofit.webserver)
     testImplementation(libs.pagingSource.test)
+
+    androidTestImplementation(libs.androidxTest.core)
+    androidTestImplementation(libs.room.testing)
+    androidTestImplementation(libs.kotlinx.coroutines.test)
+    androidTestImplementation(libs.test.android.junit.ext)
+    androidTestImplementation(libs.test.runner.junit)
+
 }
